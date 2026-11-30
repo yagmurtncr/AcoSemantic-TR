@@ -1,4 +1,4 @@
-# AcoSemantic-TR
+# AcoSemantic-TR: catch it when happy words come with a stressed voice
 
 <p>
   <img src="https://github.com/yagmurtncr/AcoSemantic-TR/actions/workflows/ci.yml/badge.svg" alt="CI" />
@@ -12,6 +12,24 @@
 > **Acoustic–semantic emotion analysis for Turkish speech.** Detects emotion mismatches and
 > anomalies by jointly evaluating textual meaning and acoustic features (tone, stress), exposing a
 > production-ready analysis layer with reusable JSON output (FastAPI + Streamlit).
+
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+People sometimes say "everything is great" in a voice that clearly says otherwise. This project listens to Turkish speech and checks **two things at once**: how positive the words are, and how stressed the voice sounds. When cheerful words come with a tense voice, it flags the clip, which can help in call-centre quality checks, interviews or wellbeing apps.
+
+- **Two signals, one verdict:** a text model reads the words, a voice model and simple pitch/loudness measurements listen to the tone.
+- **Keeps working without the voice model:** a built-in, model-free stress score takes over if the model cannot load.
+- **Ready to plug in:** a FastAPI endpoint and a Streamlit page both return the same clear JSON report.
+
+![Do the words match the voice?](docs/images/how_it_works_en.svg)
+
+## 👀 Results on the sample clips
+
+The repo ships with 26 sample clips and the output of a full demo run ([`demo_samples/demo_results.json`](demo_samples/demo_results.json)). Each dot below is one clip. The two demo cases built to pair happy words with a stressed voice are exactly the two that land in the flagged corner; the other 24 clips pass as consistent.
+
+![Words vs. voice on 26 sample clips](docs/images/words_vs_voice_en.svg)
 
 ## Overview
 
@@ -28,6 +46,9 @@ This means the acoustic analysis genuinely measures "tone/stress", and the syste
 the thresholds with real data**.
 
 ## Architecture
+
+<details>
+<summary>Detailed architecture</summary>
 
 ```mermaid
 flowchart LR
@@ -46,6 +67,8 @@ flowchart LR
     OK --> JSON
     JSON --> API["FastAPI / Streamlit"]
 ```
+
+</details>
 
 ## Quick Start
 
